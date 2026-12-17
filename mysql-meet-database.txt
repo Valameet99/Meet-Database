@@ -1,0 +1,89 @@
+-- Q1. Create a Department table with dept_id (INT) as the Primary Key and dept_name
+-- (VARCHAR) that is Unique and Not Null.
+
+-- create database college;
+use college;
+-- create table department(
+-- dept_id int primary key,
+-- dept_name varchar(100) not null unique 
+-- );
+select * from department;
+
+-- Q2. Create a Student table with student_id, name, dob (DATE), email and dept_id. Make
+-- student_id the Primary Key, name Not Null and email Unique.
+-- Q3. In the Student table, define dept_id as a Foreign Key referencing Department.
+
+-- create table student(
+-- student_id int primary key,
+-- name varchar(20) not null,
+-- dob date not null,
+-- email varchar(20) unique,
+-- dept_id int,
+-- foreign key (dept_id)
+-- references department(dept_id)
+-- );
+select * from student;
+
+-- Q4. Create a Course table with course_id (CHAR(5)), title (VARCHAR) and credits (INT).
+-- Add a Check constraint so credits are between 1 and 6.
+-- create table course(
+-- course_id int(5),
+-- title varchar(20),
+-- credits int check(1<credits<6));
+select * from course;
+
+
+-- Q5. Create a Faculty table with faculty_id (Primary Key), name (VARCHAR), salary
+-- (DECIMAL(10,2)) greater than 20000, and joining_date with a Default of the current date.
+-- create table faculty(
+-- facu_id int primary key,
+-- name varchar(20),
+-- salary decimal(10,2) check(salary>20000),
+-- joining_date date default(current_date));
+select * from faculty;
+
+-- Q6. Create an Enrollment table with a composite Primary Key on student_id and
+-- course_id, both also Foreign Keys.
+-- create table Enrollment(
+-- student_id int,
+-- course_id int,
+-- dept_id int,
+-- primary key(student_id,course_id),
+-- foreign key (dept_id)
+-- references department(dept_id));
+select * from Enrollment;
+
+-- Q7. Add an age column to Student with a Check constraint requiring age to be 17 or
+-- above.
+-- alter table student
+-- add column age int check(age>=17);
+-- select * from student;
+
+-- Q8. Add a status column to Enrollment with a Default of 'Active', allowing only 'Active',
+-- 'Completed' or 'Dropped'.
+-- ALTER TABLE Enrollment
+-- ADD status VARCHAR(20) DEFAULT ('Active')
+-- CHECK (status IN ('Active', 'Completed', 'Dropped'));
+-- select * from Enrollment;
+
+-- Q9. Modify the Faculty table to add a phone column (VARCHAR(15)) that is Unique, then
+-- make name Not Null.
+-- alter table faculty
+-- add column phone varchar(15) unique;
+-- alter table faculty
+-- modify name varchar(20) not null;
+-- select * from faculty;
+-- describe faculty;
+
+-- Q10. Insert one valid row into Department and Student. Then write three inserts that fail by
+-- violating the Primary Key, Foreign Key and Check constraints, and explain each error.
+
+-- insert into department(dept_id, dept_name) values (102,'PHYSICS'),(103,'CHEMISTRY');
+-- select * from department;
+-- describe department;
+-- insert into student(student_id,name, dob, email, dept_id, age) values 
+-- (1,'Mahesh','1997-08-01','mk@gmail.com',101,19),
+-- (2,'Meet','1993-06-02','meet@gmail.com',101,22),
+-- (3,'Mahesh','1950-03-02','error@gmail.com',103,21);
+-- select * from student;
+-- describe student;
